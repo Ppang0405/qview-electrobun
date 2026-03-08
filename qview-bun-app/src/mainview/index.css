@@ -1,0 +1,255 @@
+/**
+ * qView Styles
+ * Minimal image viewer UI
+ */
+
+/* Reset & Base */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html, body {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: #1a1a1a;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	color: #e0e0e0;
+}
+
+/* Main Container */
+#image-container {
+	width: 100vw;
+	height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	background: #1a1a1a;
+	user-select: none;
+}
+
+.media-stage {
+	position: relative;
+	transition: transform 0.1s ease-out;
+	transform-origin: center center;
+	will-change: transform;
+}
+
+/* Main Image */
+#main-image,
+#gif-canvas {
+	display: none;
+	width: 100%;
+	height: 100%;
+}
+
+#main-image {
+	object-fit: fill;
+}
+
+#main-image.active,
+#gif-canvas.active {
+	display: block;
+	opacity: 1;
+}
+
+/* Empty State */
+.empty-state {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	opacity: 0.5;
+}
+
+.empty-icon {
+	font-size: 64px;
+}
+
+.empty-text {
+	font-size: 18px;
+	font-weight: 500;
+}
+
+.empty-hint {
+	font-size: 14px;
+	color: #888;
+	text-align: center;
+	line-height: 1.6;
+}
+
+.empty-hint kbd {
+	display: inline-block;
+	padding: 2px 6px;
+	background: #333;
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 12px;
+}
+
+.hidden {
+	display: none !important;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+	position: absolute;
+	width: 40px;
+	height: 40px;
+	border: 3px solid rgba(255, 255, 255, 0.1);
+	border-top-color: #4a9eff;
+	border-radius: 50%;
+	animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Error Message */
+.error-message {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 24px 32px;
+	background: rgba(255, 50, 50, 0.1);
+	border: 1px solid rgba(255, 50, 50, 0.3);
+	border-radius: 8px;
+	max-width: 400px;
+}
+
+.error-icon {
+	font-size: 32px;
+}
+
+.error-text {
+	color: #ff6b6b;
+	font-size: 14px;
+	text-align: center;
+}
+
+/* File Info Overlay */
+.file-info {
+	position: absolute;
+	bottom: 16px;
+	left: 16px;
+	padding: 8px 12px;
+	background: rgba(0, 0, 0, 0.7);
+	border-radius: 4px;
+	font-size: 12px;
+	color: #aaa;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+
+.file-info.visible {
+	opacity: 1;
+}
+
+.context-menu {
+	position: fixed;
+	z-index: 20;
+	min-width: 220px;
+	max-width: 320px;
+	background: rgba(20, 20, 20, 0.96);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 10px;
+	box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+	backdrop-filter: blur(16px);
+}
+
+.context-menu-content {
+	display: flex;
+	flex-direction: column;
+	padding: 8px;
+	gap: 4px;
+}
+
+.context-menu-item {
+	width: 100%;
+	padding: 9px 12px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: #f0f0f0;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.context-menu-item:hover:not(:disabled) {
+	background: rgba(74, 158, 255, 0.16);
+}
+
+.context-menu-item:disabled {
+	color: #666;
+	cursor: default;
+}
+
+.context-menu-divider {
+	height: 1px;
+	margin: 6px 0;
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.context-menu-section {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.context-menu-label {
+	padding: 2px 12px 4px;
+	color: #7c7c7c;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.context-menu-empty {
+	padding: 8px 12px;
+	color: #777;
+	font-size: 13px;
+}
+
+.context-menu-recent {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Drag & Drop Visual Feedback */
+#image-container.drag-over {
+	background: #2a2a2a;
+	outline: 3px dashed #4a9eff;
+}
+
+#image-container.drag-over::after {
+	content: "Drop image here";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	color: #4a9eff;
+	font-size: 18px;
+	font-weight: 500;
+}
+
+/* Cursor states */
+#image-container.draggable {
+	cursor: grab;
+}
+
+#image-container.dragging {
+	cursor: grabbing;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>qView</title>
+	<link rel="stylesheet" href="./index.css">
+</head>
+	<body>
+		<!-- Main image container -->
+		<div id="image-container" class="image-container">
+			<div id="media-stage" class="media-stage hidden">
+				<img id="main-image" class="main-image" alt="No image loaded" />
+				<canvas id="gif-canvas" class="gif-canvas" aria-hidden="true"></canvas>
+			</div>
+
+			<!-- Loading spinner -->
+			<div id="loading-spinner" class="loading-spinner hidden"></div>
+
+			<!-- Error message -->
+			<div id="error-message" class="error-message hidden">
+				<div class="error-icon">⚠️</div>
+				<div class="error-text"></div>
+			</div>
+
+			<!-- Empty state -->
+			<div id="empty-state" class="empty-state">
+				<div class="empty-icon">🖼️</div>
+				<div class="empty-text">No image loaded</div>
+				<div class="empty-hint">
+					Press <kbd>Ctrl+O</kbd> / <kbd>⌘O</kbd> to open an image<br>
+					or drag & drop an image file
+				</div>
+			</div>
+
+			<!-- File info overlay -->
+			<div id="file-info" class="file-info hidden">
+				<span class="info-text"></span>
+			</div>
+
+			<div id="context-menu" class="context-menu hidden">
+				<div id="context-menu-content" class="context-menu-content"></div>
+			</div>
+		</div>
+
+		<script src="./index.js"></script>
+	</body>
+</html>

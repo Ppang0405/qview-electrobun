@@ -1,0 +1,17 @@
+{
+	"name": "qview-electrobun",
+	"version": "0.1.0",
+	"description": "A fast, minimal image viewer built with Electrobun",
+	"scripts": {
+		"start": "electrobun dev",
+		"dev": "electrobun dev --watch",
+		"build:canary": "electrobun build --env=canary",
+		"test": "bun test"
+	},
+	"dependencies": {
+		"electrobun": "1.15.1"
+	},
+	"devDependencies": {
+		"@types/bun": "latest"
+	}
+}
